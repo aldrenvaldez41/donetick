@@ -8,11 +8,18 @@ const app = express();
 app.use(express.json());
 
 app.post('/mcp', async (req, res) => {
-  const server = new McpServer({ name: 'donetick-mcp', version: '1.0.0' });
-  registerTools(server);
-  const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-  await server.connect(transport);
-  await transport.handleRequest(req, res, req.body);
+  try {
+    const server = new McpServer({ name: 'donetick-mcp', version: '1.0.0' });
+    registerTools(server);
+    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+    await server.connect(transport);
+    await transport.handleRequest(req, res, req.body);
+  } catch (error) {
+    console.error('MCP request failed:', error);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Internal server error' });
+    }
+  }
 });
 
 app.get('/health', (_req, res) => {
