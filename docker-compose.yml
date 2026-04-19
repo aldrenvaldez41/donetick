@@ -6,7 +6,21 @@ services:
     env_file:
       - .env
     environment:
-      DONETICK_BASE_URL: https://donetick.buildwithaldren.com
+      DONETICK_BASE_URL: https://${TRAEFIK_SUBDOMAIN}.${TRAEFIK_HOST}
       DONETICK_API_KEY: ${DONETICK_API_KEY}
       PORT: 3456
     restart: unless-stopped
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.rule=Host(`${TRAEFIK_SUBDOMAIN}.${TRAEFIK_HOST}`)
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.entrypoints=websecure
+      - traefik.http.routers.${TRAEFIK_SUBDOMAIN}.tls.certresolver=letsencrypt
+      - traefik.http.services.${TRAEFIK_SUBDOMAIN}.loadbalancer.server.port=3456
+    networks:
+      - internal
+      - traefik-proxy
+
+networks:
+  internal:
+  traefik-proxy:
+    external: true
