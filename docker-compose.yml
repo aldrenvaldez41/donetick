@@ -1,0 +1,10 @@
+services:
+  donetick-mcp:
+    build: .
+    ports:
+      - "3456:3456"
+    environment:
+      DONETICK_BASE_URL: https://donetick.buildwithaldren.com
+      DONETICK_API_KEY: ${DONETICK_API_KEY}
+      PORT: 3456
+    restart: unless-stopped
