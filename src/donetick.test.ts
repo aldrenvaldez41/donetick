@@ -121,4 +121,11 @@ describe('donetick client', () => {
     );
     expect(result).toEqual([{ userId: 1, displayName: 'Alice', role: 'admin' }]);
   });
+
+  it('throws when DONETICK_API_KEY is missing', async () => {
+    vi.resetModules();
+    delete process.env.DONETICK_API_KEY;
+    const { donetick } = await import('./donetick.js');
+    await expect(donetick.listChores()).rejects.toThrow('Missing DONETICK_API_KEY environment variable');
+  });
 });

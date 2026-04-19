@@ -16,10 +16,14 @@ export type CircleMember = {
 };
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${process.env.DONETICK_BASE_URL}${path}`, {
+  const baseUrl = process.env.DONETICK_BASE_URL;
+  const apiKey = process.env.DONETICK_API_KEY;
+  if (!baseUrl) throw new Error('Missing DONETICK_BASE_URL environment variable');
+  if (!apiKey) throw new Error('Missing DONETICK_API_KEY environment variable');
+  const res = await fetch(`${baseUrl}${path}`, {
     method,
     headers: {
-      secretkey: process.env.DONETICK_API_KEY!,
+      secretkey: apiKey,
       'Content-Type': 'application/json',
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
