@@ -3,6 +3,8 @@ services:
     build: .
     ports:
       - "3456:3456"
+    env_file:
+      - .env
     environment:
       DONETICK_BASE_URL: https://donetick.buildwithaldren.com
       DONETICK_API_KEY: ${DONETICK_API_KEY}
